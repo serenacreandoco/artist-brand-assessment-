@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artist Brand Self-Assessment · Serena Creando</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --terracotta: #C8603A;
+    --terracotta-light: #E8845E;
+    --terracotta-pale: #F5D5C5;
+    --cream: #FAF6F1;
+    --cream-dark: #F0E8DC;
+    --clay: #9B6A4A;
+    --earth: #5C3D2A;
+    --dark: #2C1810;
+    --warm-gray: #8A7468;
+    --sand: #E8D5C0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Texture overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 200px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--sand);
+    z-index: 100;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--terracotta), var(--terracotta-light));
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 50;
+    background: rgba(250, 246, 241, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--sand);
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--clay);
+    text-transform: uppercase;
+  }
+  .step-counter {
+    font-size: 0.75rem;
+    font-weight: 300;
+    color: var(--warm-gray);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── SCREENS ── */
+  .screen {
+    display: none;
+    min-height: 100vh;
+    padding: 100px 24px 60px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.5s ease both;
+  }
+  .screen.active { display: flex; flex-direction: column; align-items: center; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .inner { max-width: 620px; width: 100%; }
+
+  /* ── INTRO SCREEN ── */
+  .intro-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .intro-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 20px;
+  }
+  .intro-title em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+  .intro-desc {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--warm-gray);
+    margin-bottom: 12px;
+  }
+  .intro-meta {
+    font-size: 0.8rem;
+    color: var(--terracotta-pale);
+    background: var(--terracotta);
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 36px;
+    font-weight: 500;
+  }
+
+  /* ── DECORATIVE CIRCLE ── */
+  .deco-ring {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 1px solid var(--sand);
+    position: absolute;
+    top: 80px;
+    right: -60px;
+    background: radial-gradient(circle at 40% 40%, var(--cream-dark), transparent);
+    pointer-events: none;
+  }
+  .deco-ring-sm {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    border: 1px solid var(--terracotta-pale);
+    position: absolute;
+    bottom: 120px; left: -20px;
+    pointer-events: none;
+  }
+
+  /* ── QUESTION SCREEN ── */
+  .q-section {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .q-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+  .q-sub {
+    font-size: 0.88rem;
+    color: var(--warm-gray);
+    font-weight: 300;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  /* ── OPTIONS ── */
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+
+  .option {
+    border: 1.5px solid var(--sand);
+    border-radius: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: white;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .option::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--terracotta-pale), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .option:hover { border-color: var(--terracotta-light); transform: translateX(4px); }
+  .option:hover::before { opacity: 0.4; }
+  .option.selected { border-color: var(--terracotta); background: var(--cream); }
+  .option.selected::before { opacity: 0.6; }
+
+  .option-dot {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid var(--sand);
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+  }
+  .option.selected .option-dot {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+  }
+  .option.selected .option-dot::after {
+    content: '✓';
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .option-content { position: relative; z-index: 1; }
+  .option-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 2px;
+  }
+  .option-desc {
+    font-size: 0.8rem;
+    color: var(--warm-gray);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* ── GRID OPTIONS (for color/aesthetic) ── */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .option-card {
+    border: 1.5px solid var(--sand);
+    border-radius: 12px;
+    padding: 18px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: white;
+    text-align: center;
+  }
+  .option-card:hover { border-color: var(--terracotta-light); transform: translateY(-2px); }
+  .option-card.selected { border-color: var(--terracotta); background: var(--cream); }
+
+  .palette-swatch {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .swatch {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0,0,0,0.06);
+  }
+  .option-card-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 2px;
+  }
+  .option-card-desc {
+    font-size: 0.72rem;
+    color: var(--warm-gray);
+    font-weight: 300;
+    line-height: 1.4;
+  }
+
+  /* ── TEXT INPUT ── */
+  .text-input {
+    width: 100%;
+    border: 1.5px solid var(--sand);
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--dark);
+    background: white;
+    resize: none;
+    outline: none;
+    transition: border-color 0.2s;
+    margin-bottom: 32px;
+    min-height: 100px;
+  }
+  .text-input:focus { border-color: var(--terracotta); }
+  .text-input::placeholder { color: var(--sand); }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    background: var(--terracotta);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary:hover { background: var(--terracotta-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(200, 96, 58, 0.3); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--warm-gray);
+    border: 1.5px solid var(--sand);
+    border-radius: 50px;
+    padding: 14px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--warm-gray); color: var(--dark); }
+
+  .btn-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+  /* ── RESULTS SCREEN ── */
+  .results-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .results-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+  .results-title em { font-style: italic; color: var(--terracotta); }
+  .results-subtitle {
+    font-size: 0.9rem;
+    color: var(--warm-gray);
+    font-weight: 300;
+    margin-bottom: 36px;
+    line-height: 1.6;
+  }
+
+  /* Brand type card */
+  .brand-type-card {
+    background: linear-gradient(135deg, var(--earth), var(--clay));
+    border-radius: 20px;
+    padding: 32px;
+    color: white;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .brand-type-card::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .brand-type-card::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 40px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .brand-type-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 8px;
+  }
+  .brand-type-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    margin-bottom: 4px;
+    position: relative; z-index: 1;
+  }
+  .brand-type-tagline {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    font-weight: 300;
+    line-height: 1.5;
+    position: relative; z-index: 1;
+  }
+
+  /* Palette display */
+  .palette-display {
+    display: flex;
+    gap: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 60px;
+    margin-bottom: 20px;
+  }
+  .palette-color {
+    flex: 1;
+    position: relative;
+  }
+  .palette-color span {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.6rem;
+    color: rgba(0,0,0,0.5);
+    white-space: nowrap;
+  }
+
+  /* Result sections */
+  .result-sections { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
+
+  .result-card {
+    background: white;
+    border: 1px solid var(--sand);
+    border-radius: 16px;
+    padding: 22px 24px;
+  }
+  .result-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .result-icon {
+    width: 32px; height: 32px;
+    background: var(--cream-dark);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .result-card-title {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--clay);
+  }
+  .result-card-body {
+    font-size: 0.88rem;
+    color: var(--dark);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+  .result-card-body strong { font-weight: 500; color: var(--terracotta); }
+
+  /* Content pillars */
+  .pillars { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .pillar {
+    background: var(--cream);
+    border: 1px solid var(--sand);
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--clay);
+    font-weight: 500;
+  }
+
+  /* Download button */
+  .btn-download {
+    background: var(--cream-dark);
+    color: var(--earth);
+    border: 1.5px solid var(--sand);
+    border-radius: 50px;
+    padding: 14px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-download:hover { background: var(--sand); border-color: var(--clay); }
+
+  /* ── PRINTABLE RESULTS ── */
+  #printable {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--cream);
+    z-index: 999;
+    overflow-y: auto;
+    padding: 60px 40px;
+  }
+  #printable.show { display: block; }
+
+  .print-close {
+    position: fixed;
+    top: 20px; right: 20px;
+    background: var(--terracotta);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    cursor: pointer;
+    z-index: 1000;
+  }
+
+  .print-inner { max-width: 680px; margin: 0 auto; }
+
+  .print-header {
+    border-bottom: 2px solid var(--terracotta);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+  }
+  .print-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 16px;
+  }
+  .print-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 300;
+    color: var(--dark);
+    line-height: 1.1;
+  }
+  .print-title em { font-style: italic; color: var(--terracotta); }
+
+  .print-section { margin-bottom: 28px; }
+  .print-section-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 600;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--sand);
+  }
+  .print-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--earth);
+    margin-bottom: 4px;
+  }
+  .print-tagline {
+    font-size: 0.9rem;
+    color: var(--warm-gray);
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+  .print-body {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--dark);
+    font-weight: 300;
+  }
+  .print-body strong { font-weight: 500; color: var(--terracotta); }
+
+  @media print {
+    header, .print-close { display: none !important; }
+    #printable { position: static; }
+    body > * { display: none; }
+    #printable { display: block !important; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 540px) {
+    .options-grid { grid-template-columns: 1fr; }
+    .pillars { grid-template-columns: 1fr 1fr; }
+    header { padding: 12px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<header>
+  <div class="logo">Serena Creando</div>
+  <div class="step-counter" id="stepCounter">Brand Assessment</div>
+</header>
+
+<!-- ══ SCREEN 0: INTRO ══ -->
+<div class="screen active" id="screen-0">
+  <div class="inner" style="position:relative">
+    <div class="deco-ring"></div>
+    <div class="deco-ring-sm"></div>
+    <p class="intro-eyebrow">Método Serena Pro · Bonus</p>
+    <h1 class="intro-title">Discover your<br><em>Artist Brand</em></h1>
+    <p class="intro-desc">Answer 8 questions and get a personalized brand profile — your visual identity, content direction, and the aesthetic language that makes your work unmistakably yours.</p>
+    <p class="intro-desc" style="margin-bottom:20px">This is your starting point for building a presence on Instagram that feels <em>real</em>, not copied.</p>
+    <span class="intro-meta">8 questions · ~4 minutes</span>
+    <br>
+    <button class="btn-primary" onclick="startAssessment()">
+      Start my assessment
+      <span>→</span>
+    </button>
+  </div>
+</div>
+
+<!-- ══ SCREENS 1–8: QUESTIONS ══ -->
+
+<!-- Q1: Style Essence -->
+<div class="screen" id="screen-1">
+  <div class="inner">
+    <p class="q-section">Section 1 of 4 · Identity</p>
+    <h2 class="q-text">When someone sees your work, what do you want them to feel?</h2>
+    <p class="q-sub">Pick the feeling that resonates most deeply with your creative vision.</p>
+    <div class="options" id="q1-options">
+      <div class="option" onclick="selectOption('q1','calm','Calm & Grounded','Peaceful, rooted, slow — your pieces feel like breathing space.')">
+        <div class="option-dot"></div>
+        <div class="option-content">
+          <div class="option-label">Calm & Grounded</div>
+          <div class="option-desc">Peaceful, rooted, slow — your pieces feel like breathing space.</div>
+        </div>
+      </div>
+      <div class="option" onclick="selectOption('q1','wonder','Awe & Wonder','There's something unexpected in every piece — a texture, a shape that surprises.')">
+        <div class="option-dot"></div>
+        <div class="option-content">
+          <div class="option-label">Awe & Wonder</div>
+          <div class="option-desc">There's something unexpected in every piece — a texture, a shape that surprises.</div>
+        </div>
+      </div>
+      <div class="option" onclick="selectOption('q1','warmth','Warmth & Connection','Your work invites people in. It feels personal, made with hands and intention.')">
+        <div class="option-dot"></div>
+        <div class="option-content">
+          <div class="option-label">Warmth & Connection</div>
+          <div class="option-desc">Your work invites people in. It feels personal, made with hands and intention.</div>
+        </div>
+      </div>
+      <div class="option" onclick="selectOption('q1','bold','Bold & Unapologetic','Your pieces have a strong point of view. They make a statement.')">
+        <div class="option-dot"></div>
+        <div class="option-content">
+          <div class="option-label">Bold & Unapologetic</div>
+          <div class="option-desc">Your pieces have a strong point of view. They make a statement.</div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="nextQ(1)" id="btn-1" disabled>Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q2: Aesthetic -->
+<div class="screen" id="screen-2">
+  <div class="inner">
+    <p class="q-section">Section 1 of 4 · Identity</p>
+    <h2 class="q-text">Which aesthetic feels closest to your creative world?</h2>
+    <p class="q-sub">Trust your gut — not what you think you "should" be, but what actually pulls you in.</p>
+    <div class="options-grid" id="q2-options">
+      <div class="option-card" onclick="selectCard('q2','organic')">
+        <div class="palette-swatch">
+          <div class="swatch" style="background:#D4B896"></div>
+          <div class="swatch" style="background:#A07850"></div>
+          <div class="swatch" style="background:#6B4C35"></div>
+          <div class="swatch" style="background:#E8DDD0"></div>
+        </div>
+        <div class="option-card-label">Organic & Earthy</div>
+        <div class="option-card-desc">Natural forms, raw textures, imperfect beauty</div>
+      </div>
+      <div class="option-card" onclick="selectCard('q2','minimal')">
+        <div class="palette-swatch">
+          <div class="swatch" style="background:#F0EDE8"></div>
+          <div class="swatch" style="background:#D0CBC4"></div>
+          <div class="swatch" style="background:#888580"></div>
+          <div class="swatch" style="background:#2C2A27"></div>
+        </div>
+        <div class="option-card-label">Clean & Minimal</div>
+        <div class="option-card-desc">Stillness, precision, restrained elegance</div>
+      </div>
+      <div class="option-card" onclick="selectCard('q2','artisan')">
+        <div class="palette-swatch">
+          <div class="swatch" style="background:#C8603A"></div>
+          <div class="swatch" style="background:#E8A87C"></div>
+          <div class="swatch" style="background:#FAF0E6"></div>
+          <div class="swatch" style="background:#4A2C1A"></div>
+        </div>
+        <div class="option-card-label">Artisan & Warm</div>
+        <div class="option-card-desc">Handmade soul, warm tones, lived-in richness</div>
+      </div>
+      <div class="option-card" onclick="selectCard('q2','editorial')">
+        <div class="palette-swatch">
+          <div class="swatch" style="background:#1A1A1A"></div>
+          <div class="swatch" style="background:#4A4A4A"></div>
+          <div class="swatch" style="background:#C8B89A"></div>
+          <div class="swatch" style="background:#F5F0E8"></div>
+        </div>
+        <div class="option-card-label">Editorial & Dark</div>
+        <div class="option-card-desc">Moody depth, high contrast, gallery vibes</div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="nextQ(2)" id="btn-2" disabled>Continue →</button>
+      <button class="btn-secondary" onclick="prevQ(2)">← Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q3: Audience -->
+<div class="screen" id="screen-3">
+  <div class="inner">
+    <p class="q-section">Section 2 of 4 · Audience</p>
+    <h2 class="q-text">Who do you picture when you imagine your ideal buyer?</h2>
+    <p class="q-sub">Be honest — the more specific, the more powerful your brand becomes.</p>
+    <div class="options" id="q3-options">
+      <div class="option" onclick="selectOption('q3','home','The Home Curator','They buy art to make their home feel curated. Aesthetic-forward, appreciates handmade.')">
+        <div class="option-dot"></div>
+        <div class="option-content">
+          <div class="option-label">The Home Curator</div>
+          <div class="option-desc">They buy art to make their home feel curated. Aesthetic-forward, appreciates handmade.</div>
+        </div>
+      </div>
+      <div class="option" onclick="selectOption('q3','gift','The Intentional Gift-Giver','Looking for something meaningful, not mass-produced. Buys for special moments.')">
+        <div class="option-dot"></div>
+        <div class="option-content">
+          <div class="option-label">The Intentional Gift-Giver</div>
+          <div class="option-desc">Looking for something meaningful, not mass-produced. Buys for special moments.</div>
+        </div>
+      </div>
+      <div class="option" onclick="selectOption('q3','collector','The Art Collector','Follows artists, invests in originals, values story and provenance.')">
+        <div class="option-dot"></div>
+        <div class="option-content">
+          <div class="option-label">The Art Collector</div>
+          <div class="option-desc">Follows artists, invests in originals, values story and provenance.</div>
+        </div>
+      </div>
+      <div class="option" onclick="selectOption('q3','community','Fellow Creatives','Other makers, artists, or ceramics lovers who admire the craft itself.')">
+        <div class="option-dot"></div>
+        <div class="option-content">
+          <div class="option-label">Fellow Creatives</div>
+          <div class="option-desc">Other makers, artists, or ceramics lovers who admire the craft itself.</div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="nextQ(3)" id="btn-3" disabled>Continue →</button>
+      <button class="btn-secondary" onclick="prevQ(3)">← Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q4: Voice -->
+<div class="screen" id="screen-4">
+  <div class="inner">
+    <p class="q-section">Section 2 of 4 · Audience</p>
+    <h2 class="q-text">How do you naturally talk about your work?</h2>
+    <p class="q-sub">Your tone of voice is part of your brand — it's how people recognize you even before they see your pieces.</p>
+    <div class="options" id="q4-options">
+      <div class="option" onclick="selectOption('q4','poetic','Poetic & Reflective','You write captions like journal entries. You share the feeling, the process, the meaning.')">
+        <div class="option-dot"></div>
+        <div class="option-content">
+          <div class="option-label">Poetic & Reflective</div>
+          <div class="option-desc">You write captions like journal entries. You share the feeling, the process, the meaning.</div>
+        </div>
+      </div>
+      <div class="option" onclick="selectOption('q4','direct','Direct & Real','Short captions. No fluff. Your work speaks for itself and so do you.')">
+        <div class="option-dot"></div>
+        <div class="option-content">
+          <div class="option-label">Direct & Real</div>
+          <div class="option-desc">Short captions. No fluff. Your work speaks for itself and so do you.</div>
+        </div>
+      </div>
+      <div class="option" onclick="selectOption('q4','educator','Generous & Educational','You love explaining your process, sharing tips, teaching what you know.')">
+        <div class="option-dot"></div>
+        <div class="option-content">
+          <div class="option-label">Generous & Educational</div>
+          <div class="option-desc">You love explaining your process, sharing tips, teaching what you know.</div>
+        </div>
+      </div>
+      <div class="option" onclick="selectOption('q4','warm','Warm & Personal','You share your life alongside your work. People follow you as much as your art.')">
+        <div class="option-dot"></div>
+        <div class="option-content">
+          <div class="option-label">Warm & Personal</div>
+          <div class="option-desc">You share your life alongside your work. People follow you as much as your art.</div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="nextQ(4)" id="btn-4" disabled>Continue →</button>
+      <button class="btn-secondary" onclick="prevQ(4)">← Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q5: Content comfort -->
+<div class="screen" id="screen-5">
+  <div class="inner">
+    <p class="q-section">Section 3 of 4 · Content</p>
+    <h2 class="q-text">What kind of content feels most natural for you to create?</h2>
+    <p class="q-sub">Not what you think performs best — what you'd actually enjoy making.</p>
+    <div class="options" id="q5-options">
+      <div class="option" onclick="selectOption('q5','process','Process Videos','Filming yourself making — hands in clay, the before & after.')">
+        <div class="option-dot"></div>
+        <div class="option-content">
+          <div class="option-label">Process Videos</div>
+          <div class="option-desc">Filming yourself making — hands in clay, the before & after.</div>
+        </div>
+      </div>
+      <div class="option" onclick="selectOption('q5','photo','Styled Photography','Setting up beautiful flat lays or shots of finished pieces.')">
+        <div class="option-dot"></div>
+        <div class="option-content">
+          <div class="option-label">Styled Photography</div>
+          <div class="option-desc">Setting up beautiful flat lays or shots of finished pieces.</div>
+        </div>
+      </div>
+      <div class="option" onclick="selectOption('q5','story','Storytelling Captions','Writing about the piece, the process, the idea behind it.')">
+        <div class="option-dot"></div>
+        <div class="option-content">
+          <div class="option-label">Storytelling Captions</div>
+          <div class="option-desc">Writing about the piece, the process, the idea behind it.</div>
+        </div>
+      </div>
+      <div class="option" onclick="selectOption('q5','teaching','Educational Content','Tips, techniques, demystifying ceramics for others.')">
+        <div class="option-dot"></div>
+        <div class="option-content">
+          <div class="option-label">Educational Content</div>
+          <div class="option-desc">Tips, techniques, demystifying ceramics for others.</div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="nextQ(5)" id="btn-5" disabled>Continue →</button>
+      <button class="btn-secondary" onclick="prevQ(5)">← Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q6: Feed feel -->
+<div class="screen" id="screen-6">
+  <div class="inner">
+    <p class="q-section">Section 3 of 4 · Content</p>
+    <h2 class="q-text">How do you want your Instagram feed to feel when someone lands on it?</h2>
+    <p class="q-sub">Imagine a stranger visits your profile for the first time. What's the impression?</p>
+    <div class="options-grid" id="q6-options">
+      <div class="option-card" onclick="selectCard('q6','gallery')">
+        <div style="font-size:1.8rem;margin-bottom:8px">🖼</div>
+        <div class="option-card-label">A silent gallery</div>
+        <div class="option-card-desc">Curated, still, beautiful. Pieces speak for themselves.</div>
+      </div>
+      <div class="option-card" onclick="selectCard('q6','studio')">
+        <div style="font-size:1.8rem;margin-bottom:8px">🏺</div>
+        <div class="option-card-label">A working studio</div>
+        <div class="option-card-desc">Raw, real, process-forward. You see the making.</div>
+      </div>
+      <div class="option-card" onclick="selectCard('q6','journal')">
+        <div style="font-size:1.8rem;margin-bottom:8px">📖</div>
+        <div class="option-card-label">A visual journal</div>
+        <div class="option-card-desc">Personal, layered, intimate. Life and work woven together.</div>
+      </div>
+      <div class="option-card" onclick="selectCard('q6','brand')">
+        <div style="font-size:1.8rem;margin-bottom:8px">✦</div>
+        <div class="option-card-label">A premium brand</div>
+        <div class="option-card-desc">Polished, consistent, aspirational. Everything matches.</div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="nextQ(6)" id="btn-6" disabled>Continue →</button>
+      <button class="btn-secondary" onclick="prevQ(6)">← Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q7: Selling approach -->
+<div class="screen" id="screen-7">
+  <div class="inner">
+    <p class="q-section">Section 4 of 4 · Selling</p>
+    <h2 class="q-text">When it comes to selling your work, what feels most authentic to you?</h2>
+    <p class="q-sub">There's no wrong answer. This shapes how we suggest you talk about your pieces online.</p>
+    <div class="options" id="q7-options">
+      <div class="option" onclick="selectOption('q7','story','Let the story sell it','You share the piece\'s origin, meaning, process — and buyers are drawn in by the narrative.')">
+        <div class="option-dot"></div>
+        <div class="option-content">
+          <div class="option-label">Let the story sell it</div>
+          <div class="option-desc">Share the origin, meaning, process — buyers are drawn in by the narrative.</div>
+        </div>
+      </div>
+      <div class="option" onclick="selectOption('q7','beauty','Let the beauty sell it','You post stunning photos and let the work speak for itself. Minimal captions.')">
+        <div class="option-dot"></div>
+        <div class="option-content">
+          <div class="option-label">Let the beauty sell it</div>
+          <div class="option-desc">Stunning photos, minimal captions. The work speaks for itself.</div>
+        </div>
+      </div>
+      <div class="option" onclick="selectOption('q7','education','Educate first, sell second','You build trust by teaching. Buyers come because they already know and admire your craft.')">
+        <div class="option-dot"></div>
+        <div class="option-content">
+          <div class="option-label">Educate first, sell second</div>
+          <div class="option-desc">Build trust by teaching. Buyers come because they already admire your craft.</div>
+        </div>
+      </div>
+      <div class="option" onclick="selectOption('q7','community','Community-first','You build a loyal audience around your journey. Sales happen naturally through connection.')">
+        <div class="option-dot"></div>
+        <div class="option-content">
+          <div class="option-label">Community-first</div>
+          <div class="option-desc">Build a loyal audience around your journey. Sales happen naturally through connection.</div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="nextQ(7)" id="btn-7" disabled>Continue →</button>
+      <button class="btn-secondary" onclick="prevQ(7)">← Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q8: Name/handle -->
+<div class="screen" id="screen-8">
+  <div class="inner">
+    <p class="q-section">Section 4 of 4 · Selling</p>
+    <h2 class="q-text">Last one. What's your artist name or Instagram handle?</h2>
+    <p class="q-sub">This will appear in your personalized brand profile. (Optional — skip if you prefer.)</p>
+    <textarea class="text-input" id="q8-name" placeholder="@yourname or Your Artist Name" rows="2" style="min-height:60px;resize:none"></textarea>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="generateResults()">Generate my brand profile →</button>
+      <button class="btn-secondary" onclick="prevQ(8)">← Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ RESULTS SCREEN ══ -->
+<div class="screen" id="screen-results">
+  <div class="inner">
+    <p class="results-eyebrow">Your Brand Profile</p>
+    <h2 class="results-title" id="results-title">The <em>Warm Minimalist</em></h2>
+    <p class="results-subtitle" id="results-subtitle">Loading your profile...</p>
+
+    <div class="brand-type-card" id="brand-card">
+      <div class="brand-type-label">Your Brand Archetype</div>
+      <div class="brand-type-name" id="archetype-name">The Warm Minimalist</div>
+      <div class="brand-type-tagline" id="archetype-tagline">Loading...</div>
+    </div>
+
+    <div style="margin-bottom:20px">
+      <p style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--clay);font-weight:500;margin-bottom:10px">Your Brand Palette</p>
+      <div class="palette-display" id="palette-display"></div>
+    </div>
+
+    <div class="result-sections" id="result-sections"></div>
+
+    <div class="btn-row" style="margin-top:8px">
+      <button class="btn-primary" onclick="showPrintable()">↓ Download my profile</button>
+      <button class="btn-secondary" onclick="restartAssessment()">Start over</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PRINTABLE VERSION ══ -->
+<div id="printable">
+  <button class="print-close" onclick="hidePrintable()">✕ Close</button>
+  <div class="print-inner" id="print-content"></div>
+</div>
+
+<script>
+const answers = {};
+let currentScreen = 0;
+const totalQuestions = 8;
+
+function updateProgress(screen) {
+  const pct = screen === 'results' ? 100 : (screen / totalQuestions) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+  if (screen === 0) {
+    document.getElementById('stepCounter').textContent = 'Brand Assessment';
+  } else if (screen === 'results') {
+    document.getElementById('stepCounter').textContent = 'Your Brand Profile';
+  } else {
+    document.getElementById('stepCounter').textContent = `Question ${screen} of ${totalQuestions}`;
+  }
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(typeof id === 'number' ? `screen-${id}` : `screen-${id}`);
+  el.classList.remove('active');
+  void el.offsetWidth;
+  el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startAssessment() {
+  currentScreen = 1;
+  updateProgress(1);
+  showScreen(1);
+}
+
+function selectOption(q, val, label, desc) {
+  answers[q] = { val, label, desc };
+  document.querySelectorAll(`#${q}-options .option`).forEach(o => o.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+  const qNum = q.replace('q','');
+  document.getElementById(`btn-${qNum}`).disabled = false;
+}
+
+function selectCard(q, val) {
+  answers[q] = { val };
+  document.querySelectorAll(`#${q}-options .option-card`).forEach(o => o.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+  const qNum = q.replace('q','');
+  document.getElementById(`btn-${qNum}`).disabled = false;
+}
+
+function nextQ(current) {
+  const next = current + 1;
+  currentScreen = next;
+  updateProgress(next);
+  showScreen(next);
+}
+
+function prevQ(current) {
+  const prev = current - 1;
+  currentScreen = prev;
+  updateProgress(prev);
+  showScreen(prev);
+}
+
+// -- RESULTS LOGIC --
+const brandTypes = {
+  organic_calm:    { name: 'The Rooted Maker',        tagline: 'Your brand is earth, silence, and slow beauty. You make things that help people breathe.' },
+  organic_warmth:  { name: 'The Soulful Artisan',     tagline: 'Your brand is handmade warmth. People don\'t just buy your pieces -- they buy the feeling of being held.' },
+  organic_wonder:  { name: 'The Curious Creator',     tagline: 'Your brand lives at the edge of craft and wonder. Every piece is a discovery.' },
+  minimal_calm:    { name: 'The Still Observer',      tagline: 'Restraint is your superpower. Your brand is what remains when everything unnecessary is removed.' },
+  minimal_bold:    { name: 'The Modern Formalist',    tagline: 'Your work is precise, intentional, and quietly radical. You don\'t ask for attention -- you command it.' },
+  artisan_warmth:  { name: 'The Warm Storyteller',    tagline: 'Your brand is a fireside conversation. People follow you because you make them feel like they belong.' },
+  artisan_wonder:  { name: 'The Playful Artisan',     tagline: 'Joy is embedded in your work. Your brand feels like finding something magical in the ordinary.' },
+  editorial_bold:  { name: 'The Gallery Voice',       tagline: 'Your brand is curatorial, deliberate, and unforgettable. You are building a body of work, not just a feed.' },
+  editorial_calm:  { name: 'The Quiet Provocateur',   tagline: 'Your work whispers in a world that shouts. People stop when they see it -- and can\'t explain why.' },
+  default:         { name: 'The Intuitive Creator',   tagline: 'Your brand is still taking shape -- and that\'s your greatest advantage. You have full creative freedom.' },
+};
+
+const palettes = {
+  organic:   [{ c:'#C4A882', n:'Warm Linen'}, { c:'#8B6147', n:'Raw Sienna'}, { c:'#5C3D2A', n:'Dark Earth'}, { c:'#EDE0D0', n:'Soft Clay'}],
+  minimal:   [{ c:'#F2EDE8', n:'Off White'}, { c:'#C8C0B8', n:'Stone'}, { c:'#706860', n:'Slate'}, { c:'#2A2622', n:'Charcoal'}],
+  artisan:   [{ c:'#C8603A', n:'Terracotta'}, { c:'#E8A878', n:'Apricot'}, { c:'#FAF0E6', n:'Cream'}, { c:'#4A2C1A', n:'Espresso'}],
+  editorial: [{ c:'#1C1A18', n:'Ink'}, { c:'#4A4640', n:'Umber'}, { c:'#C0AA90', n:'Parchment'}, { c:'#F5F0EA', n:'Ivory'}],
+};
+
+const contentPillars = {
+  process:   ['Behind the clay', 'Technique tips', 'Studio life'],
+  photo:     ['Styled pieces', 'Texture close-ups', 'Flat lay stories'],
+  story:     ['The making story', 'Why I create', 'Piece origins'],
+  teaching:  ['How-to videos', 'Myth-busting', 'Ceramics 101'],
+};
+
+const feedAdvice = {
+  gallery:  'Curate your grid like an art director. Aim for 70% finished pieces, 30% process. Use consistent light and backgrounds.',
+  studio:   'Show the mess alongside the magic. Behind-the-scenes content builds more trust than polished shots alone.',
+  journal:  'Mix personal reflections with your work. Your story is part of the product -- let people in.',
+  brand:    'Invest in a cohesive visual system: 2-3 colors, consistent presets, and a clear template for text posts.',
+};
+
+const sellingAdvice = {
+  story:     'Lead every product post with the story of that specific piece -- where the idea came from, what it felt like to make. Price with the story baked in.',
+  beauty:    'Your photography IS your sales page. Master 3-4 signature shots that show your work at its best.',
+  education: 'Every tip or tutorial you share builds the case for your expertise. Buyers who have learned from you pay without hesitation.',
+  community: 'Build a ritual -- a series, a recurring format -- something people come back for. Loyal audiences convert easily when you do open sales.',
+};
+
+function generateResults() {
+  const a = answers;
+  const aesthetic = (a.q2 && a.q2.val) || 'artisan';
+  const feeling = (a.q1 && a.q1.val) || 'warmth';
+  const voice = (a.q4 && a.q4.val) || 'warm';
+  const content = (a.q5 && a.q5.val) || 'process';
+  const feed = (a.q6 && a.q6.val) || 'studio';
+  const selling = (a.q7 && a.q7.val) || 'story';
+  const nameRaw = document.getElementById('q8-name').value.trim();
+  const name = nameRaw || 'Your Artist Profile';
+
+  const key = `${aesthetic}_${feeling}`;
+  const brand = brandTypes[key] || brandTypes[`${aesthetic}_warmth`] || brandTypes.default;
+  const palette = palettes[aesthetic] || palettes.artisan;
+  const pillars = contentPillars[content] || contentPillars.process;
+
+  // Update results UI
+  document.getElementById('results-title').innerHTML = `Your Brand: <em>${brand.name}</em>`;
+  document.getElementById('results-subtitle').textContent = `${name} -- here is your personalized brand profile.`;
+  document.getElementById('archetype-name').textContent = brand.name;
+  document.getElementById('archetype-tagline').textContent = brand.tagline;
+
+  // Palette
+  const palEl = document.getElementById('palette-display');
+  palEl.innerHTML = palette.map(p =>
+    `<div class="palette-color" style="background:${p.c}"><span style="color:${isLight(p.c)?'rgba(0,0,0,0.5)':'rgba(255,255,255,0.7)'}">${p.n}</span></div>`
+  ).join('');
+
+  // Result cards
+  const sections = document.getElementById('result-sections');
+  sections.innerHTML = `
+    <div class="result-card">
+      <div class="result-card-header">
+        <div class="result-icon">🎨</div>
+        <div class="result-card-title">Your Visual Identity</div>
+      </div>
+      <div class="result-card-body">
+        Your aesthetic leans <strong>${aesthetic}</strong>. The palette above reflects your natural visual language. Use it consistently across your feed, stories, and any materials you create. Consistency is what makes you <em>recognizable</em>.
+      </div>
+    </div>
+
+    <div class="result-card">
+      <div class="result-card-header">
+        <div class="result-icon">🗣</div>
+        <div class="result-card-title">Your Brand Voice</div>
+      </div>
+      <div class="result-card-body">
+        You communicate in a <strong>${a.q4 ? a.q4.label : 'warm and personal'}</strong> way. ${getVoiceAdvice(voice)} Write how you speak. The more authentically you sound like yourself, the more people trust you.
+      </div>
+    </div>
+
+    <div class="result-card">
+      <div class="result-card-header">
+        <div class="result-icon">📱</div>
+        <div class="result-card-title">Your Feed Direction</div>
+      </div>
+      <div class="result-card-body">
+        ${feedAdvice[feed] || feedAdvice.studio}
+      </div>
+    </div>
+
+    <div class="result-card">
+      <div class="result-card-header">
+        <div class="result-icon">✦</div>
+        <div class="result-card-title">Your Content Pillars</div>
+      </div>
+      <div class="result-card-body">
+        Based on what feels natural to you, your 3 core content pillars are:
+        <div class="pillars">${pillars.map(p => `<div class="pillar">${p}</div>`).join('')}</div>
+        Rotate between these three types consistently -- it creates rhythm your audience can rely on.
+      </div>
+    </div>
+
+    <div class="result-card">
+      <div class="result-card-header">
+        <div class="result-icon">💰</div>
+        <div class="result-card-title">Your Selling Approach</div>
+      </div>
+      <div class="result-card-body">
+        ${sellingAdvice[selling] || sellingAdvice.story}
+      </div>
+    </div>
+
+    <div class="result-card">
+      <div class="result-card-header">
+        <div class="result-icon">🎯</div>
+        <div class="result-card-title">Your Audience</div>
+      </div>
+      <div class="result-card-body">
+        Your ideal buyer is <strong>${a.q3 ? a.q3.label : 'someone who values handmade art'}</strong>. ${a.q3 ? a.q3.desc : ''} Speak directly to them in every caption -- not to everyone, to them specifically.
+      </div>
+    </div>
+  `;
+
+  // Store for printable
+  window.resultsData = { brand, palette, name, aesthetic, voice, content, feed, selling, pillars, a };
+
+  updateProgress('results');
+  showScreen('results');
+}
+
+function getVoiceAdvice(voice) {
+  const map = {
+    poetic: 'Your captions should feel like short poems or journal entries. Don\'t rush to explain -- let there be space.',
+    direct: 'Keep it concise. One strong sentence often lands harder than a paragraph.',
+    educator: 'Every post is a micro-lesson. Teach one thing per post and watch your trust compound.',
+    warm: 'Share yourself alongside your work. People follow you as much as the ceramics.',
+  };
+  return map[voice] || map.warm;
+}
+
+function isLight(hex) {
+  const c = hex.replace('#','');
+  const r = parseInt(c.substr(0,2),16), g = parseInt(c.substr(2,2),16), b = parseInt(c.substr(4,2),16);
+  return (r*299+g*587+b*114)/1000 > 130;
+}
+
+function showPrintable() {
+  const d = window.resultsData;
+  if (!d) return;
+  const { brand, palette, name } = d;
+
+  document.getElementById('print-content').innerHTML = `
+    <div class="print-header">
+      <div class="print-logo">Serena Creando · Método Serena Pro</div>
+      <div class="print-title">Artist Brand<br><em>Self-Assessment</em></div>
+    </div>
+
+    <div class="print-section">
+      <div class="print-section-title">Your Name / Handle</div>
+      <div class="print-body" style="font-size:1.1rem;font-weight:500">${name}</div>
+    </div>
+
+    <div class="print-section">
+      <div class="print-section-title">Your Brand Archetype</div>
+      <div class="print-brand-name">${brand.name}</div>
+      <div class="print-tagline">${brand.tagline}</div>
+    </div>
+
+    <div class="print-section">
+      <div class="print-section-title">Your Brand Palette</div>
+      <div style="display:flex;gap:0;border-radius:8px;overflow:hidden;height:50px;margin-bottom:8px">
+        ${palette.map(p => `<div style="flex:1;background:${p.c}"></div>`).join('')}
+      </div>
+      <div style="display:flex;gap:8px">
+        ${palette.map(p => `<div style="flex:1;font-size:0.65rem;color:var(--warm-gray);text-align:center">${p.n}<br><span style="font-size:0.6rem;opacity:0.6">${p.c}</span></div>`).join('')}
+      </div>
+    </div>
+
+    ${document.getElementById('result-sections').innerHTML.replace(/class="result-card"/g, 'class="print-section"').replace(/class="result-card-header"/g, 'style="display:flex;align-items:center;gap:8px;margin-bottom:8px"').replace(/class="result-card-title"/g, 'class="print-section-title"').replace(/class="result-card-body"/g, 'class="print-body"').replace(/class="result-icon"/g, 'style="display:none"')}
+
+    <div style="margin-top:40px;padding-top:20px;border-top:1px solid var(--sand);font-size:0.72rem;color:var(--warm-gray);text-align:center">
+      Generated by Serena Creando · serenacreando.com · Método Serena Pro
+    </div>
+  `;
+
+  document.getElementById('printable').classList.add('show');
+  setTimeout(() => window.print(), 300);
+}
+
+function hidePrintable() {
+  document.getElementById('printable').classList.remove('show');
+}
+
+function restartAssessment() {
+  Object.keys(answers).forEach(k => delete answers[k]);
+  document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll('.option-card').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll('[id^="btn-"]').forEach(b => { if(b.id !== 'btn-0') b.disabled = true; });
+  document.getElementById('q8-name').value = '';
+  currentScreen = 0;
+  updateProgress(0);
+  showScreen(0);
+}
+</script>
+</body>
+</html>
